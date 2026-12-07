@@ -34,6 +34,8 @@ const APEX = 'sayjibeauty.co.kr';
 export async function onRequest(ctx) {
   const url = new URL(ctx.request.url);
   const p = url.pathname;
+  // 임시 주소(sagebeauty.pages.dev)로 들어오면 대표 도메인으로 영구 이동 (검색 중복 방지)
+  if (url.hostname === 'sagebeauty.pages.dev') return Response.redirect('https://sayjibeauty.co.kr' + p + url.search, 301);
 
   // www 로 들어오면 대표 주소로 영구 이동 (DNS only 라 존 규칙 대신 여기서 처리)
   if (url.hostname === 'www.' + APEX) {
